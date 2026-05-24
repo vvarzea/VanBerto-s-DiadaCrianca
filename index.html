@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VanBerto's — Dia da Criança 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{width:100%;min-height:100%;}
+body{
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:clamp(10px,3vw,24px) clamp(8px,3vw,16px);
+  min-height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:
+    radial-gradient(ellipse at 15% 25%,rgba(255,107,53,0.35) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 65%,rgba(80,60,200,0.30) 0%,transparent 55%),
+    radial-gradient(ellipse at 50% 90%,rgba(255,180,0,0.20) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 10%,rgba(0,200,150,0.18) 0%,transparent 45%),
+    linear-gradient(160deg,#0d0418 0%,#130620 40%,#0a0a20 100%);
+  animation:none;
+}
+@keyframes bgPulse{0%{filter:hue-rotate(0deg) brightness(1);}100%{filter:hue-rotate(15deg) brightness(1.07);}}
+
+/* Estrelinhas e confetti de fundo */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 8%,rgba(255,255,255,0.9),transparent),
+    radial-gradient(2px 2px at 14% 55%,rgba(255,200,100,0.8),transparent),
+    radial-gradient(1.5px 1.5px at 22% 20%,rgba(255,140,80,0.7),transparent),
+    radial-gradient(1px 1px at 33% 78%,rgba(100,200,255,0.7),transparent),
+    radial-gradient(2px 2px at 41% 38%,rgba(255,255,255,0.85),transparent),
+    radial-gradient(1px 1px at 50% 62%,rgba(255,230,150,0.7),transparent),
+    radial-gradient(1.5px 1.5px at 58% 12%,rgba(180,255,180,0.7),transparent),
+    radial-gradient(1px 1px at 66% 88%,rgba(255,180,255,0.65),transparent),
+    radial-gradient(2px 2px at 74% 32%,rgba(255,255,255,0.75),transparent),
+    radial-gradient(1px 1px at 82% 68%,rgba(255,220,100,0.65),transparent),
+    radial-gradient(1.5px 1.5px at 90% 15%,rgba(255,255,255,0.9),transparent),
+    radial-gradient(1px 1px at 95% 50%,rgba(180,220,255,0.7),transparent);
+  animation:starsTwinkle 3.5s ease-in-out infinite alternate;
+}
+@keyframes starsTwinkle{0%{opacity:0.5;}50%{opacity:1;}100%{opacity:0.65;}}
+
+/* Balões voadores */
+.balloon{position:fixed;bottom:-120px;pointer-events:none;animation:balloonRise linear infinite;z-index:10;}
+@media(max-width:360px){.balloon{display:none;}}
+@keyframes balloonRise{
+  0%  {transform:translateY(0) translateX(0px) rotate(-3deg);opacity:0;}
+  5%  {opacity:1;}
+  50% {transform:translateY(-55vh) translateX(18px) rotate(3deg);}
+  85% {opacity:0.7;}
+  100%{transform:translateY(-115vh) translateX(-10px) rotate(-2deg);opacity:0;}
+}
+
+/* Confetti caindo */
+.confetti-piece{position:fixed;top:-10px;width:8px;height:8px;opacity:0;pointer-events:none;animation:confettiFall linear infinite;}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:0;}
+  10%{opacity:0.9;}
+  90%{opacity:0.3;}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+/* ── WRAP & CARD ── */
+.modal-wrap{position:relative;z-index:1;width:min(680px,100%);margin:auto 0;isolation:isolate;}
+.card{
+  background:linear-gradient(155deg,#1a0828,#0e0520);
+  
+  border-radius:clamp(16px,4vw,28px);overflow:hidden;
+  box-shadow:
+    0 0 0 3px #ff6b35, 0 0 0 6px #ffd700, 10px 10px 0 rgba(0,0,0,0.45), 0 0 60px rgba(255,107,53,0.25),
+    0 0 50px rgba(100,80,255,0.15),
+    0 0 30px rgba(255,200,0,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+/* ── HERO ── */
+.modal-hero{
+  background:linear-gradient(160deg,#1f0635,#120428);
+  padding:clamp(12px,3.5vw,20px) clamp(12px,4vw,24px) clamp(8px,2.5vw,14px);
+  text-align:center;position:relative;overflow:hidden;
+}
+.modal-hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 30%,rgba(255,107,53,0.18),transparent 60%),
+    radial-gradient(ellipse at 75% 70%,rgba(80,100,255,0.18),transparent 55%),
+    radial-gradient(ellipse at 55% 10%,rgba(255,200,0,0.12),transparent 45%),
+    radial-gradient(ellipse at 20% 80%,rgba(0,200,150,0.10),transparent 50%);
+}
+.modal-hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 20%,rgba(255,200,255,0.7),transparent),
+    radial-gradient(1px 1px at 30% 60%,rgba(255,230,100,0.6),transparent),
+    radial-gradient(2px 2px at 50% 12%,rgba(255,255,255,0.75),transparent),
+    radial-gradient(1px 1px at 70% 40%,rgba(150,200,255,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 88% 18%,rgba(255,180,255,0.7),transparent);
+  animation:starsTwinkle 3.5s ease-in-out infinite alternate;
+}
+
+/* ── HERO ICON (🎈 balão animado) ── */
+.hero-icon{
+  position:relative;z-index:1;
+  width:clamp(56px,14vw,72px);height:clamp(56px,14vw,72px);
+  margin:0 auto 10px;
+  animation:heroPulse 2.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 14px rgba(255,107,53,0.55));
+}
+.hero-icon svg{width:100%;height:100%;}
+@keyframes heroPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+}
+
+.modal-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(18px,5.5vw,34px);
+  background:linear-gradient(90deg,#ff6b35,#ffd700,#7ee8ff,#ff6b35);
+  background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:titleShimmer 4s linear infinite;
+  text-shadow:none;
+  margin-bottom:2px;position:relative;z-index:1;line-height:1.1;
+}
+@keyframes titleShimmer{0%{background-position:0% center;}100%{background-position:300% center;}}
+
+.modal-sub{
+  color:#FFD700;font-size:clamp(8px,2vw,10px);
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:clamp(6px,2vw,10px);position:relative;z-index:1;
+  opacity:0.85;
+}
+
+/* ── MINI STATS ── */
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(6px,2vw,12px);flex-wrap:wrap;
+  margin-bottom:clamp(8px,2.5vw,12px);position:relative;z-index:1;
+}
+.stat-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,215,0,0.10);
+  border:1.5px solid rgba(255,215,0,0.45);
+  border-radius:20px;padding:3px 10px;
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(8px,2vw,10px);color:#FFD700;
+  letter-spacing:0.3px;white-space:nowrap;
+}
+
+/* VanBerto */
+.modal-vb{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 4px;position:relative;z-index:1;}
+.modal-vb-robot{width:clamp(44px,11vw,64px);flex-shrink:0;animation:vbFloat 3s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(255,107,53,0.25));will-change:transform;}
+.modal-vb-balloon{
+  background:rgba(255,255,255,0.07);
+  border:1.5px solid rgba(255,215,0,0.40);
+  border-radius:16px;padding:7px 12px;font-family:'Fredoka One',cursive;
+  color:#FFD700;
+  font-size:clamp(10px,2.6vw,13px);text-align:left;position:relative;
+  max-width:min(230px,57vw);line-height:1.5;
+  transition:opacity 0.35s ease, transform 0.35s ease;
+}
+.modal-vb-balloon.hide{opacity:0;transform:translateX(12px);}
+.modal-vb-balloon::before{
+  content:'';position:absolute;left:-10px;top:14px;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;
+  border-right:11px solid rgba(255,215,0,0.40);
+}
+@keyframes vbFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes vbBlink{0%,92%,100%{transform:scaleY(0);}95%{transform:scaleY(1);}}
+@keyframes waveVB{0%{transform:rotate(0deg);}25%{transform:rotate(-18deg);}50%{transform:rotate(0deg);}75%{transform:rotate(-18deg);}100%{transform:rotate(0deg);}}
+
+/* ── GAMES SECTION ── */
+.games-section{padding:clamp(4px,1vw,6px) clamp(10px,3vw,16px) clamp(10px,3vw,16px);}
+
+/* Section divider */
+.section-divider{
+  font-family:'Fredoka One',cursive;color:#FFD700;
+  font-size:clamp(9px,2.3vw,11px);letter-spacing:1.5px;text-transform:uppercase;
+  margin:clamp(8px,2vw,12px) 0 clamp(6px,2vw,10px);
+  display:flex;align-items:center;gap:8px;
+}
+.section-divider:first-child{margin-top:2px;}
+.section-divider::after{
+  content:'🌟 🌟 🌟';flex:1;
+  font-size:8px;letter-spacing:4px;
+  color:rgba(255,215,0,0.25);
+  text-align:center;overflow:hidden;
+  display:flex;align-items:center;
+  padding-left:6px;
+}
+.section-count{
+  font-family:'Fredoka One',cursive;font-size:9px;letter-spacing:1px;
+  background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.40);
+  border-radius:20px;padding:2px 8px;color:#FFD700;white-space:nowrap;
+}
+
+.games-grid{display:grid;gap:clamp(10px,2.5vw,16px);}
+.games-grid-1{grid-template-columns:1fr;}
+.games-grid-2{grid-template-columns:repeat(2,1fr);}
+.games-grid-3{grid-template-columns:repeat(3,1fr);}
+
+@media(max-width:340px){
+  .games-grid-2,.games-grid-3{grid-template-columns:1fr;}
+  .game-card.destaque{flex-direction:column;text-align:center;}
+  .game-card.destaque .game-tag{align-self:center;}
+}
+@media(min-width:341px) and (max-width:480px){
+  .games-grid-3{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+  .modal-title{font-size:clamp(15px,5.5vw,22px);}
+}
+
+/* ── GAME CARD ── */
+.game-card{
+  background:linear-gradient(145deg,#2a0a4e,#1a0835,#0f0525);
+  border:none;
+  border-radius:clamp(12px,3.5vw,16px);
+  padding:clamp(10px,3vw,14px) clamp(6px,2vw,10px) clamp(8px,2.5vw,12px);
+  text-align:center;cursor:pointer;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:transform 0.22s cubic-bezier(.34,1.56,.64,1),box-shadow 0.2s;
+  position:relative;overflow:hidden;
+  box-shadow:
+    0 0 0 2.5px var(--gc, #ff6b35),
+    0 0 0 5px #ffd700,
+    5px 5px 0 rgba(0,0,0,0.40),
+    0 0 18px var(--gc-glow, rgba(255,107,53,0.18));
+}
+.game-card::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--gc);opacity:0.05;transition:opacity 0.2s;}
+.game-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 0 0 2.5px var(--gc,#ff6b35),0 0 0 5px #ffd700,5px 5px 0 rgba(0,0,0,0.40),0 0 28px var(--gc-glow);}
+.game-card:hover::before{opacity:0.13;}
+.game-card:hover .game-emoji{transform:scale(1.18) rotate(-4deg);}
+.game-card:hover .card-icon{transform:scale(1.15) rotate(-4deg);}
+
+.game-emoji{
+  font-size:clamp(28px,7.5vw,38px);line-height:1;
+  transition:transform 0.22s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,0.4));
+}
+.game-name{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(10px,2.6vw,12px);color:rgba(255,255,255,1);line-height:1.2;
+}
+.game-tag{
+  display:inline-block;background:var(--gc);color:#fff;
+  font-size:clamp(7px,1.8vw,9px);font-weight:900;letter-spacing:0.5px;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;box-shadow:0 2px 8px var(--gc-glow);margin-top:1px;
+}
+.game-tag.pink{background:rgba(255,107,53,0.18);color:#ff9a6c;border:1px solid rgba(255,100,160,0.40);box-shadow:0 2px 10px rgba(255,100,160,0.25);}
+
+/* destaque card (horizontal) */
+.game-card.destaque{flex-direction:row;gap:clamp(10px,3vw,16px);padding:clamp(8px,2.5vw,14px) clamp(12px,3.5vw,18px);justify-content:flex-start;text-align:left;}
+.game-card.destaque .game-info{display:flex;flex-direction:column;gap:3px;flex:1;}
+.game-card.destaque .game-desc{font-size:clamp(9px,2.3vw,11px);color:rgba(255,255,255,0.70);font-family:'Nunito',sans-serif;font-weight:700;line-height:1.4;}
+.game-card.destaque .game-tag{align-self:flex-start;}
+.game-card.destaque .game-emoji{font-size:clamp(28px,7.5vw,38px);}
+.game-card.destaque .game-name{font-size:clamp(12px,3.5vw,16px);}
+
+/* ── CARD ICONS (SVG) ── */
+.card-icon{
+  width:clamp(38px,9vw,52px);
+  height:clamp(38px,9vw,52px);
+  flex-shrink:0;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,0.45));
+  transition:transform 0.22s cubic-bezier(.34,1.56,.64,1);
+}
+.game-icon{
+  display:flex;align-items:center;justify-content:center;
+  line-height:1;
+}
+.game-card.destaque .card-icon{width:clamp(32px,8vw,44px);height:clamp(32px,8vw,44px);}
+
+/* Comboio canvas card */
+.game-card.comboio{flex-direction:column;padding:0;overflow:hidden;gap:0;text-align:left;}
+.train-canvas-dc{width:100%;height:auto;display:block;background:linear-gradient(180deg,#120620 0%,#1a0a30 100%);}
+.comboio-info{display:flex;flex-direction:column;gap:5px;padding:clamp(10px,3vw,14px) clamp(12px,3.5vw,18px);flex:1;}
+.comboio-info .game-desc{font-size:clamp(9px,2.3vw,11px);color:rgba(255,255,255,0.70);font-family:'Nunito',sans-serif;font-weight:700;line-height:1.4;}
+
+/* ── FOOTER ── */
+.modal-footer{
+  background:rgba(0,0,0,0.28);border-top:1px solid rgba(255,107,53,0.20);
+  padding:clamp(9px,2.5vw,12px) clamp(12px,4vw,22px);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-credit{font-family:'Fredoka One',cursive;color:rgba(255,255,255,0.28);font-size:clamp(9px,2.3vw,12px);letter-spacing:0.3px;}
+.footer-icon{font-size:clamp(15px,3.5vw,19px);animation:vbFloat 2.5s ease-in-out infinite;}
+
+@supports(padding-bottom:env(safe-area-inset-bottom)){body{padding-bottom:max(clamp(10px,3vw,24px),env(safe-area-inset-bottom));}}
+@media(max-height:560px){
+  .hero-icon{display:none;}
+  .hero-stats{display:none;}
+  .modal-hero{padding:8px 14px 8px;}
+  .modal-vb-robot{width:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Balões a voar -->
+<svg class="balloon" style="left:4%;width:38px;animation-duration:13s;animation-delay:0s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff9ed6"/><stop offset="100%" stop-color="#ff6eb4"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b1)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#ff6eb4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#ff6eb4" opacity="0.6"/>
+</svg>
+
+<svg class="balloon" style="left:16%;width:32px;animation-duration:17s;animation-delay:4s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b2" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#fbbf24"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b2)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#fbbf24" opacity="0.6"/>
+</svg>
+
+<svg class="balloon" style="left:30%;width:42px;animation-duration:11s;animation-delay:2s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b3" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#16a34a"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b3)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#16a34a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#16a34a" opacity="0.6"/>
+</svg>
+
+<svg class="balloon" style="left:48%;width:36px;animation-duration:15s;animation-delay:7s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b4" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#06b6d4"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b4)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#06b6d4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#06b6d4" opacity="0.6"/>
+</svg>
+
+<svg class="balloon" style="left:64%;width:34px;animation-duration:19s;animation-delay:1s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b5" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#d8b4fe"/><stop offset="100%" stop-color="#a855f7"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b5)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#a855f7" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#a855f7" opacity="0.6"/>
+</svg>
+
+<svg class="balloon" style="left:80%;width:40px;animation-duration:14s;animation-delay:9s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b6" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#ef4444"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b6)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#ef4444" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#ef4444" opacity="0.6"/>
+</svg>
+
+<svg class="balloon" style="left:90%;width:30px;animation-duration:16s;animation-delay:5s;" viewBox="0 0 40 70" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="b7" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#f97316"/></radialGradient></defs>
+  <ellipse cx="20" cy="22" rx="14" ry="18" fill="url(#b7)"/>
+  <ellipse cx="15" cy="14" rx="4" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <path d="M20 40 Q18 45 20 50 Q22 55 20 60" stroke="#f97316" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20" cy="61" r="2" fill="#f97316" opacity="0.6"/>
+</svg>
+
+<!-- Confetti -->
+<div class="confetti-piece" style="left:5%;background:#ff6b35;animation-duration:6s;animation-delay:0s;border-radius:2px;"></div>
+<div class="confetti-piece" style="left:18%;background:#ffd700;animation-duration:8s;animation-delay:1.5s;transform:rotate(45deg);"></div>
+<div class="confetti-piece" style="left:32%;background:#7ee8ff;animation-duration:5s;animation-delay:3s;border-radius:50%;"></div>
+<div class="confetti-piece" style="left:48%;background:#a0ff80;animation-duration:7s;animation-delay:0.8s;border-radius:2px;"></div>
+<div class="confetti-piece" style="left:63%;background:#ff8c42;animation-duration:9s;animation-delay:2.2s;transform:rotate(45deg);"></div>
+<div class="confetti-piece" style="left:77%;background:#c77dff;animation-duration:6.5s;animation-delay:4s;border-radius:50%;"></div>
+<div class="confetti-piece" style="left:91%;background:#ff6b35;animation-duration:7.5s;animation-delay:1s;border-radius:2px;"></div>
+
+<div class="modal-wrap">
+  <div class="card">
+
+    <!-- HERO -->
+    <div class="modal-hero">
+
+      <!-- Ícone principal — balão festivo -->
+      <div class="hero-icon">
+        <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="balloonGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ff9a6c"/>
+              <stop offset="100%" stop-color="#e0006a"/>
+            </radialGradient>
+            <radialGradient id="balloon2" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffe066"/>
+              <stop offset="100%" stop-color="#f59e00"/>
+            </radialGradient>
+            <radialGradient id="balloon3" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#80d4ff"/>
+              <stop offset="100%" stop-color="#0080d4"/>
+            </radialGradient>
+          </defs>
+          <!-- Balão amarelo esquerda -->
+          <ellipse cx="18" cy="26" rx="11" ry="14" fill="url(#balloon2)" opacity="0.9"/>
+          <line x1="18" y1="40" x2="16" y2="56" stroke="#f59e00" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17,40 Q18,44 19,40" fill="none" stroke="#f59e00" stroke-width="1.2"/>
+          <ellipse cx="15" cy="20" rx="2.5" ry="2" fill="rgba(255,255,255,0.45)"/>
+
+          <!-- Balão azul direita -->
+          <ellipse cx="54" cy="28" rx="11" ry="14" fill="url(#balloon3)" opacity="0.9"/>
+          <line x1="54" y1="42" x2="56" y2="58" stroke="#0080d4" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M53,42 Q54,46 55,42" fill="none" stroke="#0080d4" stroke-width="1.2"/>
+          <ellipse cx="51" cy="22" rx="2.5" ry="2" fill="rgba(255,255,255,0.45)"/>
+
+          <!-- Balão rosa centro (maior) -->
+          <ellipse cx="36" cy="22" rx="13" ry="17" fill="url(#balloonGrad)"/>
+          <line x1="36" y1="39" x2="36" y2="60" stroke="#e0006a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M35,39 Q36,44 37,39" fill="none" stroke="#e0006a" stroke-width="1.4"/>
+          <ellipse cx="32" cy="15" rx="3" ry="2.2" fill="rgba(255,255,255,0.50)"/>
+
+          <!-- Estrelinhas decorativas -->
+          <text x="8" y="18" font-size="7" fill="#ffd700" opacity="0.9">★</text>
+          <text x="58" y="16" font-size="6" fill="#ff6b35" opacity="0.9">★</text>
+          <text x="30" y="6" font-size="5" fill="#80d4ff" opacity="0.8">✦</text>
+        </svg>
+      </div>
+
+      <div class="modal-title">VanBerto's — Dia da Criança</div>
+      <div class="modal-sub">Aprende a brincar • 1 de Junho é o teu dia! 🎉</div>
+
+      <!-- Mini stats -->
+      <div class="hero-stats">
+        <span class="stat-badge">🎮 6 jogos</span>
+        <span class="stat-badge">🚂 Aventura</span>
+        <span class="stat-badge">🧩 Puzzles</span>
+        <span class="stat-badge">🎈 Diversão</span>
+      </div>
+
+      <!-- VanBerto -->
+      <div class="modal-vb">
+        <div class="modal-vb-robot">
+          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vbBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e5f2ff"/><stop offset="100%" stop-color="#bfdbfe"/>
+              </linearGradient>
+              <linearGradient id="vbVisorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="40" r="32" fill="rgba(147,197,253,0.28)"/>
+            <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#vbBodyGrad)"/>
+            <circle cx="40" cy="46" r="7" fill="#9ca3af"/>
+            <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#vbBodyGrad)"/>
+            <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#vbVisorGrad)"/>
+            <circle cx="33" cy="23" r="2.5" fill="#0f172a"/><circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+            <circle cx="34.2" cy="21.5" r="1" fill="white" opacity="0.8"/><circle cx="48.2" cy="21.5" r="1" fill="white" opacity="0.8"/>
+            <line x1="40" y1="10" x2="40" y2="4" stroke="#38bdf8" stroke-width="2"/><circle cx="40" cy="3" r="2.5" fill="#38bdf8"/>
+            <rect x="12" y="34" width="6" height="20" rx="3" fill="#e5e7eb"/>
+            <rect x="62" y="34" width="6" height="20" rx="3" fill="#e5e7eb"
+              style="transform-origin:65px 44px;animation:waveVB 1.5s ease-in-out infinite;"/>
+            <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+          </svg>
+        </div>
+        <div class="modal-vb-balloon" id="vbMsg">
+          Olá! Hoje é o teu dia!<br>Vamos jogar juntos? 🎈
+        </div>
+      </div>
+    </div>
+
+    <!-- JOGOS -->
+    <div class="games-section">
+
+      <!-- 🚂 Destaque -->
+      <div class="section-divider">🚂 Destaque <span class="section-count">1 jogo</span></div>
+      <div class="games-grid games-grid-1">
+        <a class="game-card comboio" href="https://vvarzea.github.io/VanBerto-s-Dia-da-Crianca-Comboio/" target="_blank"
+           style="--gc:#ff6eb4;--gc-glow:rgba(255,110,180,0.45);">
+          <canvas id="trainCanvasDC" class="train-canvas-dc"></canvas>
+          <div class="comboio-info">
+            <div class="game-name" style="font-size:clamp(13px,3.8vw,17px);">Comboio do Dia da Criança</div>
+            <div class="game-desc">Embarca numa viagem especial e celebra o 1 de Junho a bordo do comboio do VanBerto's!</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- 🎯 Missão & Aventura -->
+      <div class="section-divider">🎯 Missão &amp; Aventura <span class="section-count">2 jogos</span></div>
+      <div class="games-grid games-grid-2">
+
+        <a class="game-card destaque" href="https://vvarzea.github.io/VanBerto-s-MissaoDiadaCrianca/" target="_blank"
+           style="--gc:#06b6d4;--gc-glow:rgba(6,182,212,0.45);">
+          <div class="game-icon">
+            <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="mdc_bg" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#831843"/>
+                  <stop offset="100%" stop-color="#500f2d"/>
+                </radialGradient>
+              </defs>
+              <rect width="100" height="100" rx="20" fill="url(#mdc_bg)"/>
+              <ellipse cx="50" cy="35" rx="14" ry="20" fill="#ff6b35"/>
+              <polygon points="50,12 38,30 62,30" fill="#ffd700"/>
+              <rect x="38" y="48" width="24" height="12" rx="3" fill="#ff9a6c"/>
+              <circle cx="50" cy="36" r="7" fill="rgba(180,230,255,0.7)" stroke="#ffd700" stroke-width="2"/>
+              <circle cx="50" cy="36" r="4" fill="rgba(100,200,255,0.5)"/>
+              <polygon points="36,52 28,62 36,60" fill="#e04010"/>
+              <polygon points="64,52 72,62 64,60" fill="#e04010"/>
+              <ellipse cx="50" cy="63" rx="7" ry="9" fill="#ffd700" opacity="0.9"/>
+              <ellipse cx="50" cy="65" rx="4" ry="6" fill="#ff8c42"/>
+              <text x="20" y="26" font-size="10" fill="#ffd700" opacity="0.8">★</text>
+              <text x="72" y="22" font-size="8" fill="#ff9a6c" opacity="0.8">✦</text>
+              <text x="16" y="55" font-size="7" fill="#ffd700" opacity="0.6">✦</text>
+              <text x="76" y="50" font-size="9" fill="#ffd700" opacity="0.7">★</text>
+              <circle cx="50" cy="34" r="3" fill="white"/>
+              <rect x="47" y="31" width="6" height="4" rx="2" fill="#e04010"/>
+              <circle cx="49" cy="35" r="0.8" fill="#0f172a"/>
+              <circle cx="51" cy="35" r="0.8" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div class="game-info">
+            <div class="game-name">Missão Dia da Criança</div>
+            <div class="game-desc">Uma aventura especial para o teu dia! Completa a missão com o VanBerto's!</div>
+          </div>
+        </a>
+
+        <a class="game-card destaque" href="https://vvarzea.github.io/VanBerto-s-Dia-da-Crianca-Codigo/" target="_blank"
+           style="--gc:#16a34a;--gc-glow:rgba(22,163,74,0.45);">
+          <div class="game-icon">
+            <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="cod_dc_bg" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#166534"/>
+                  <stop offset="100%" stop-color="#052e16"/>
+                </radialGradient>
+                <linearGradient id="cod_dc_screen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f1e12"/>
+                  <stop offset="100%" stop-color="#0a1a0d"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="20" fill="url(#cod_dc_bg)"/>
+              <rect x="14" y="18" width="72" height="52" rx="6" fill="#1e293b"/>
+              <rect x="14" y="18" width="72" height="52" rx="6" fill="none" stroke="#22c55e" stroke-width="2"/>
+              <rect x="19" y="23" width="62" height="40" rx="4" fill="url(#cod_dc_screen)"/>
+              <rect x="24" y="29" width="22" height="3.5" rx="1.5" fill="#22c55e" opacity=".9"/>
+              <rect x="30" y="35" width="30" height="3.5" rx="1.5" fill="#60a5fa" opacity=".85"/>
+              <rect x="30" y="41" width="18" height="3.5" rx="1.5" fill="#f472b6" opacity=".8"/>
+              <rect x="24" y="47" width="26" height="3.5" rx="1.5" fill="#22c55e" opacity=".9"/>
+              <rect x="52" y="47" width="3" height="3.5" rx="1" fill="#ffffff" opacity=".9"/>
+              <text x="25" y="35" font-size="7" fill="#fbbf24" font-family="monospace" font-weight="bold">&lt;</text>
+              <text x="25" y="41" font-size="7" fill="#fbbf24" font-family="monospace" font-weight="bold">/&gt;</text>
+              <rect x="44" y="70" width="12" height="7" rx="2" fill="#334155"/>
+              <rect x="36" y="76" width="28" height="5" rx="2.5" fill="#475569"/>
+              <circle cx="76" cy="86" r="10" fill="white"/>
+              <rect x="70" y="82" width="12" height="7" rx="3.5" fill="#22d3ee"/>
+              <circle cx="73" cy="87" r="1.6" fill="#0f172a"/>
+              <circle cx="79" cy="87" r="1.6" fill="#0f172a"/>
+              <circle cx="73.8" cy="86.2" r="0.7" fill="white" opacity="0.8"/>
+              <circle cx="79.8" cy="86.2" r="0.7" fill="white" opacity="0.8"/>
+              <line x1="76" y1="77" x2="76" y2="73" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="76" cy="72" r="2.5" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <div class="game-info">
+            <div class="game-name">Hora do Código</div>
+            <div class="game-desc">Programa com o VanBerto's e resolve desafios divertidos do Dia da Criança!</div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- 📝 Palavras & Letras -->
+      <div class="section-divider">📝 Palavras &amp; Letras <span class="section-count">2 jogos</span></div>
+      <div class="games-grid games-grid-2">
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-DiadaCriancaSopadeLetras/" target="_blank"
+           style="--gc:#ef4444;--gc-glow:rgba(239,68,68,0.45);">
+          <div class="game-icon">
+            <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sopa_dc_bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7c2d12"/>
+                  <stop offset="100%" stop-color="#431407"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="20" fill="url(#sopa_dc_bg)"/>
+              <text x="14" y="28" fill="rgba(253,186,116,0.35)" font-size="10" font-family="Fredoka One,cursive">D I A</text>
+              <text x="12" y="43" fill="rgba(253,186,116,0.35)" font-size="10" font-family="Fredoka One,cursive">C R I A</text>
+              <text x="14" y="58" fill="rgba(253,186,116,0.35)" font-size="10" font-family="Fredoka One,cursive">N Ç A</text>
+              <text x="14" y="73" fill="rgba(253,186,116,0.35)" font-size="10" font-family="Fredoka One,cursive">J O G O</text>
+              <circle cx="58" cy="44" r="20" fill="none" stroke="#fb923c" stroke-width="4.5"/>
+              <line x1="72" y1="58" x2="84" y2="72" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="58" cy="44" r="12" fill="rgba(249,115,22,0.18)"/>
+              <text x="58" y="46" fill="#ffd700" font-size="11" font-weight="900" text-anchor="middle" dominant-baseline="central" font-family="Fredoka One,cursive">DIA</text>
+            </svg>
+          </div>
+          <div class="game-name">Sopa de Letras</div>
+          <span class="game-tag" style="background:#f97316;box-shadow:0 2px 8px rgba(249,115,22,0.40);">Palavras</span>
+        </a>
+
+        <a class="game-card" href="https://vvarzea.github.io/VanBerto-s-DiadaCrianca-Palavras-Cruzadas/" target="_blank"
+           style="--gc:#eab308;--gc-glow:rgba(234,179,8,0.50);">
+          <div class="game-icon">
+            <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="cruz_dc_bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#713f12"/>
+                  <stop offset="100%" stop-color="#3f1d00"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="20" fill="url(#cruz_dc_bg)"/>
+              <rect x="12" y="12" width="22" height="22" rx="3" fill="#fde68a" opacity=".85"/>
+              <rect x="36" y="12" width="22" height="22" rx="3" fill="#fde68a" opacity=".85"/>
+              <rect x="60" y="12" width="22" height="22" rx="3" fill="rgba(253,230,138,0.25)" stroke="#fde68a" stroke-width="1.5"/>
+              <rect x="12" y="36" width="22" height="22" rx="3" fill="rgba(253,230,138,0.25)" stroke="#fde68a" stroke-width="1.5"/>
+              <rect x="36" y="36" width="22" height="22" rx="3" fill="#fbbf24" opacity=".90"/>
+              <rect x="60" y="36" width="22" height="22" rx="3" fill="#fde68a" opacity=".85"/>
+              <rect x="12" y="60" width="22" height="22" rx="3" fill="#fde68a" opacity=".85"/>
+              <rect x="36" y="60" width="22" height="22" rx="3" fill="rgba(253,230,138,0.25)" stroke="#fde68a" stroke-width="1.5"/>
+              <rect x="60" y="60" width="22" height="22" rx="3" fill="#fde68a" opacity=".85"/>
+              <text x="23" y="26" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#7c4a00" font-family="Fredoka One,cursive">D</text>
+              <text x="47" y="26" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#7c4a00" font-family="Fredoka One,cursive">I</text>
+              <text x="47" y="50" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#92400e" font-family="Fredoka One,cursive">A</text>
+              <text x="71" y="50" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#7c4a00" font-family="Fredoka One,cursive">!</text>
+              <text x="23" y="74" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#7c4a00" font-family="Fredoka One,cursive">J</text>
+              <text x="71" y="74" font-size="11" text-anchor="middle" dominant-baseline="central" fill="#7c4a00" font-family="Fredoka One,cursive">O</text>
+              <line x1="70" y1="82" x2="86" y2="68" stroke="#ff6b35" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="70,82 74,78 78,74 76,76 72,80" fill="#ff9a6c" opacity=".9"/>
+              <rect x="84" y="64" width="5" height="8" rx="1" fill="#fde68a" transform="rotate(-45 84 64)"/>
+            </svg>
+          </div>
+          <div class="game-name">Palavras Cruzadas</div>
+          <span class="game-tag" style="background:#eab308;color:#1a0a00;box-shadow:0 2px 8px rgba(234,179,8,0.40);">Letras</span>
+        </a>
+
+      </div>
+
+      <!-- 🧩 PUZZLE -->
+      <div class="section-divider">🧩 Puzzle <span class="section-count">1 jogo</span></div>
+      <div class="games-grid games-grid-1">
+        <a class="game-card destaque" href="https://vvarzea.github.io/VanBerto-sDiadaCriancaPuzzle/" target="_blank"
+           style="--gc:#a855f7;--gc-glow:rgba(168,85,247,0.50);">
+          <div class="game-icon">
+            <svg class="card-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="puz_bg" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#5b21b6"/>
+                  <stop offset="100%" stop-color="#2e1065"/>
+                </radialGradient>
+              </defs>
+              <rect width="100" height="100" rx="20" fill="url(#puz_bg)"/>
+              <rect x="18" y="18" width="28" height="28" rx="4" fill="#c084fc" opacity=".85"/>
+              <circle cx="32" cy="46" r="5" fill="#c084fc" opacity=".85"/>
+              <circle cx="46" cy="32" r="5" fill="#1e1b4b"/>
+              <rect x="54" y="18" width="28" height="28" rx="4" fill="#f472b6" opacity=".85"/>
+              <circle cx="54" cy="32" r="5" fill="#f472b6" opacity=".85"/>
+              <circle cx="68" cy="46" r="5" fill="#1e1b4b"/>
+              <rect x="18" y="54" width="28" height="28" rx="4" fill="#fbbf24" opacity=".85"/>
+              <circle cx="32" cy="54" r="5" fill="#1e1b4b"/>
+              <circle cx="46" cy="68" r="5" fill="#1e1b4b"/>
+              <rect x="54" y="54" width="28" height="28" rx="4" fill="#34d399" opacity=".6" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,2"/>
+              <circle cx="54" cy="68" r="5" fill="#1e1b4b"/>
+              <circle cx="68" cy="54" r="5" fill="#34d399" opacity=".6"/>
+              <text x="68" y="73" font-size="14" text-anchor="middle" dominant-baseline="central" fill="#ffd700" font-family="Fredoka One,cursive">?</text>
+            </svg>
+          </div>
+          <div class="game-info">
+            <div class="game-name">VanBerto's Puzzle</div>
+            <div class="game-desc">Reconstrói a imagem — junta as peças e completa o desafio! De ⭐ a ⭐⭐⭐⭐⭐ para todos os níveis.</div>
+            <span class="game-tag" style="background:#a855f7;box-shadow:0 2px 8px rgba(168,85,247,0.40);">Puzzle</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <span class="footer-credit">VanBerto's</span>
+      <span class="footer-icon">🎈</span>
+      <span class="footer-credit">Professora: Vanda Várzea</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Mensagens do VanBerto para o Dia da Criança
+const msgs = [
+  "Olá! Hoje é o teu dia!<br>Vamos jogar juntos? 🎈",
+  "Feliz Dia da Criança!<br>O VanBerto's celebra contigo! 🎉",
+  "Pronto para uma aventura?<br>Escolhe o teu jogo! 🚀",
+  "A brincar também se aprende!<br>Vem explorar! 🌟",
+  "6 jogos especiais<br>para o teu dia! 🎮",
+  "Sopa de letras, puzzle<br>e muito mais! 🧩",
+  "O comboio está a partir!<br>Não percas o comboio! 🚂",
+  "Palavras cruzadas<br>para os mais espertos! 📝",
+  "Missão aceite?<br>O VanBerto's conta contigo! 🎯",
+  "1 de Junho é o teu dia!<br>Aproveita cada segundo! 🎊",
+];
+let idx = 0;
+const el = document.getElementById('vbMsg');
+setInterval(() => {
+  el.classList.add('hide');
+  setTimeout(() => {
+    idx = (idx+1) % msgs.length;
+    el.innerHTML = msgs[idx];
+    el.classList.remove('hide');
+  }, 360);
+}, 3400);
+
+// Animação staggered dos cards
+document.querySelectorAll('.game-card').forEach((c,i) => {
+  c.style.opacity='0'; c.style.transform='translateY(12px)';
+  c.style.transition=`opacity 0.4s ${i*0.07}s, transform 0.4s ${i*0.07}s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s, border-color 0.2s`;
+  setTimeout(()=>{ c.style.opacity='1'; c.style.transform='translateY(0)'; }, 80+i*60);
+});
+
+// ── COMBOIO CANVAS — estilo UE, cores laranja/Dia da Criança ─────────
+(function(){
+  const cv = document.getElementById('trainCanvasDC');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio||1,2);
+
+  function resizeTrain(){
+    const w = cv.parentElement.clientWidth||660;
+    const h = Math.round(w*0.22);
+    cv.width = w*DPR; cv.height = h*DPR;
+    cv.style.width = w+'px'; cv.style.height = h+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resizeTrain();
+  window.addEventListener('resize', resizeTrain);
+  const W=()=>cv.width/DPR, H=()=>cv.height/DPR;
+  let t=0;
+  function S(v){ return v*(H()/500); }
+
+  // Paleta laranja/Dia da Criança
+  const ORA  = '#ff6b35';
+  const ORA2 = '#e04010';
+  const ORA3 = '#ff9a6c';
+  const GOLD = '#FFD700';
+  const GOLD2= '#FFC107';
+  const GOLD3= '#E8900A';
+
+  const wagons = [
+    {name:'🎈', stripes:['#ff6b35','#ffd700'], style:'v2'},
+    {name:'🎉', stripes:['#a855f7','#ff6b35'], style:'v2'},
+    {name:'🌟', stripes:['#f97316','#fbbf24'], style:'v2'},
+  ];
+
+  function rrFill(x,y,w,h,r,fill){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+    ctx.fillStyle=fill;ctx.fill();
+  }
+
+  function drawGoldenWheel(cx,cy,r){
+    // outer ring
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+    const wg=ctx.createRadialGradient(cx-r*0.3,cy-r*0.3,r*0.1,cx,cy,r);
+    wg.addColorStop(0,GOLD2);wg.addColorStop(0.6,GOLD3);wg.addColorStop(1,'#7a4800');
+    ctx.fillStyle=wg;ctx.fill();
+    ctx.strokeStyle='#3a2000';ctx.lineWidth=S(1.5);ctx.stroke();
+    // tyre
+    ctx.beginPath();ctx.arc(cx,cy,r*0.82,0,Math.PI*2);
+    ctx.strokeStyle='#1a0a00';ctx.lineWidth=S(4);ctx.stroke();
+    ctx.strokeStyle=ORA3;ctx.lineWidth=S(2);ctx.stroke();
+    // spokes
+    const wa=t*2.2;
+    for(let i=0;i<8;i++){
+      const a=wa+i*Math.PI/4;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(a)*r*0.18,cy+Math.sin(a)*r*0.18);
+      ctx.lineTo(cx+Math.cos(a)*r*0.78,cy+Math.sin(a)*r*0.78);
+      ctx.strokeStyle=GOLD3;ctx.lineWidth=S(2);ctx.stroke();
+    }
+    // hub
+    ctx.beginPath();ctx.arc(cx,cy,r*0.20,0,Math.PI*2);
+    const hg=ctx.createRadialGradient(cx-r*0.08,cy-r*0.08,r*0.02,cx,cy,r*0.20);
+    hg.addColorStop(0,GOLD2);hg.addColorStop(1,GOLD3);
+    ctx.fillStyle=hg;ctx.fill();
+    ctx.strokeStyle='#3a2000';ctx.lineWidth=S(1.5);ctx.stroke();
+  }
+
+  function drawVanberto(cx,cy,scale){
+    const sc=scale;
+    // glow
+    ctx.save();ctx.shadowColor='rgba(56,189,248,0.6)';ctx.shadowBlur=S(8);
+    // body
+    const bg=ctx.createLinearGradient(cx-14*sc,cy,cx-14*sc,cy+20*sc);
+    bg.addColorStop(0,'#e5f2ff');bg.addColorStop(1,'#bfdbfe');
+    rrFill(cx-14*sc,cy-2*sc,28*sc,22*sc,8*sc,bg);
+    // belly circle
+    ctx.beginPath();ctx.arc(cx,cy+8*sc,5*sc,0,Math.PI*2);
+    ctx.fillStyle='#9ca3af';ctx.fill();
+    // head
+    rrFill(cx-13*sc,cy-30*sc,26*sc,24*sc,10*sc,bg);
+    // visor
+    const vg=ctx.createLinearGradient(cx-9*sc,cy-26*sc,cx+9*sc,cy-14*sc);
+    vg.addColorStop(0,'#22d3ee');vg.addColorStop(1,'#38bdf8');
+    rrFill(cx-9*sc,cy-26*sc,18*sc,12*sc,6*sc,vg);
+    // eyelid blink
+    ctx.fillStyle='#e5f2ff';ctx.globalAlpha=0.9;
+    rrFill(cx-9*sc,cy-26*sc,18*sc,12*sc,6*sc,'#e5f2ff');
+    ctx.globalAlpha=1;
+    // eyes
+    ctx.beginPath();ctx.arc(cx-4*sc,cy-21*sc,2*sc,0,Math.PI*2);ctx.fillStyle='#0f172a';ctx.fill();
+    ctx.beginPath();ctx.arc(cx+4*sc,cy-21*sc,2*sc,0,Math.PI*2);ctx.fillStyle='#0f172a';ctx.fill();
+    // antenna
+    ctx.beginPath();ctx.moveTo(cx,cy-30*sc);ctx.lineTo(cx,cy-36*sc);
+    ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5*sc;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy-37*sc,2*sc,0,Math.PI*2);ctx.fillStyle='#38bdf8';ctx.fill();
+    ctx.restore();
+  }
+
+  function drawWagonBody(x,wag,RAIL_Y){
+    const WW=S(104),WH=S(88),wr=S(14);
+    const bodyTop=RAIL_Y-WH;
+    // body gradient
+    const bg=ctx.createLinearGradient(x,bodyTop,x,RAIL_Y);
+    bg.addColorStop(0,wag.stripes[0]);bg.addColorStop(1,wag.stripes[0]+'bb');
+    rrFill(x,bodyTop,WW,WH-S(8),S(8),bg);
+    // gold border
+    ctx.strokeStyle=GOLD;ctx.lineWidth=S(2);
+    ctx.beginPath();ctx.roundRect(x+S(1),bodyTop+S(1),WW-S(2),WH-S(10),S(7));ctx.stroke();
+    // windows
+    const winW=S(26),winH=S(22),winY=bodyTop+S(10);
+    [[x+S(10),winY],[x+WW-winW-S(10),winY]].forEach(([wx,wy])=>{
+      rrFill(wx-S(2),wy-S(2),winW+S(4),winH+S(4),S(5),GOLD);
+      const wg=ctx.createLinearGradient(wx,wy,wx,wy+winH);
+      wg.addColorStop(0,'#d0ecfa');wg.addColorStop(0.5,'#8ccae8');wg.addColorStop(1,'#4a98c0');
+      rrFill(wx,wy,winW,winH,S(4),wg);
+    });
+    // emoji
+    ctx.font=`${S(26)}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(wag.name,x+WW/2,bodyTop+WH*0.50);
+    // wheels
+    drawGoldenWheel(x+wr+S(4),RAIL_Y,wr);
+    drawGoldenWheel(x+WW-wr-S(4),RAIL_Y,wr);
+    // coupling
+    ctx.fillStyle=GOLD3;ctx.fillRect(x+WW-S(2),bodyTop+WH*0.55,S(8),S(6));
+    ctx.fillStyle=GOLD3;ctx.fillRect(x-S(6),bodyTop+WH*0.55,S(8),S(6));
+  }
+
+  function drawLoco(x,RAIL_Y){
+    const LW=S(148);
+    const wr=S(17);
+    const bodyH=LW*0.50, bodyW=LW*0.76;
+    const bodyTop=RAIL_Y-bodyH-S(6);
+    const bodyX=x+LW*0.18;
+    const chX=x+LW*0.20;
+
+    // boiler body — laranja vibrante
+    const lg=ctx.createLinearGradient(bodyX,bodyTop,bodyX,RAIL_Y);
+    lg.addColorStop(0,ORA);lg.addColorStop(0.5,ORA2);lg.addColorStop(1,'#7a2800');
+    rrFill(bodyX,bodyTop,bodyW,bodyH,S(10),lg);
+    ctx.strokeStyle=GOLD;ctx.lineWidth=S(2.5);
+    ctx.beginPath();ctx.roundRect(bodyX+S(1),bodyTop+S(1),bodyW-S(2),bodyH-S(2),S(9));ctx.stroke();
+
+    // boiler bands (decorative rings)
+    [0.30,0.55,0.78].forEach(frac=>{
+      const bx=bodyX+bodyW*frac;
+      ctx.fillStyle=GOLD3;ctx.fillRect(bx,bodyTop+S(2),S(4),bodyH-S(4));
+    });
+
+    // cabin
+    const cabW=bodyW*0.36,cabH=bodyH*0.65;
+    const cabX=bodyX+bodyW-cabW-S(3), cabY=bodyTop-cabH*0.70;
+    const cg=ctx.createLinearGradient(cabX,cabY,cabX,cabY+cabH);
+    cg.addColorStop(0,ORA3);cg.addColorStop(1,ORA2);
+    rrFill(cabX,cabY,cabW,cabH+S(6),S(8),cg);
+    ctx.strokeStyle=GOLD;ctx.lineWidth=S(2);
+    ctx.beginPath();ctx.roundRect(cabX+S(1),cabY+S(1),cabW-S(2),cabH+S(4),S(7));ctx.stroke();
+
+    // cabin windows with VanBerto inside
+    const ww2=cabW*0.38,wh2=bodyH*0.24;
+    [[cabX+S(5),cabY+S(7)],[cabX+cabW-ww2-S(5),cabY+S(7)]].forEach(([wx2,wy2],idx)=>{
+      rrFill(wx2-S(2),wy2-S(2),ww2+S(4),wh2+S(4),S(6),GOLD);
+      const wg=ctx.createLinearGradient(wx2,wy2,wx2,wy2+wh2);
+      wg.addColorStop(0,'#d0ecfa');wg.addColorStop(0.5,'#8ccae8');wg.addColorStop(1,'#4a98c0');
+      rrFill(wx2,wy2,ww2,wh2,S(4),wg);
+      // VanBerto in first window
+      if(idx===0){
+        ctx.save();
+        ctx.beginPath();ctx.roundRect(wx2,wy2,ww2,wh2,S(4));ctx.clip();
+        drawVanberto(wx2+ww2*0.5, wy2+wh2*0.55+Math.sin(t*2)*S(1.2), wh2*0.012);
+        ctx.restore();
+      }
+    });
+
+    // chimney stack
+    const chimW=LW*0.092,chimH=LW*0.27;
+    const chimG=ctx.createLinearGradient(chX,bodyTop-chimH,chX,bodyTop);
+    chimG.addColorStop(0,'#555');chimG.addColorStop(0.5,'#222');chimG.addColorStop(1,'#111');
+    rrFill(chX-chimW/2,bodyTop-chimH,chimW,chimH,S(3),chimG);
+    // chimney hat
+    const hatW=chimW*1.9,hatH=chimH*0.18;
+    rrFill(chX-hatW/2,bodyTop-chimH-hatH,hatW,hatH,S(3),'#1a1a1a');
+    ctx.fillStyle=ORA;ctx.fillRect(chX-hatW/2,bodyTop-chimH,hatW,S(2.5));
+
+    // dome on boiler
+    ctx.beginPath();ctx.ellipse(chX+LW*0.14,bodyTop,LW*0.076,LW*0.065,0,Math.PI,0);
+    const dg=ctx.createRadialGradient(chX+LW*0.10,bodyTop-LW*0.04,S(1),chX+LW*0.14,bodyTop,LW*0.07);
+    dg.addColorStop(0,ORA3);dg.addColorStop(0.6,ORA2);dg.addColorStop(1,'#7a2800');
+    ctx.fillStyle=dg;ctx.fill();
+    ctx.strokeStyle=GOLD;ctx.lineWidth=S(1.5);ctx.stroke();
+
+    // front headlight
+    const flX=x+LW-S(5),flY=bodyTop+bodyH*0.40;
+    ctx.beginPath();ctx.arc(flX,flY,S(10),0,Math.PI*2);ctx.fillStyle='#111';ctx.fill();
+    ctx.strokeStyle=GOLD;ctx.lineWidth=S(2);ctx.stroke();
+    ctx.save();ctx.shadowColor='rgba(255,230,100,0.9)';ctx.shadowBlur=S(18);
+    const flG=ctx.createRadialGradient(flX-S(2),flY-S(2),S(1),flX,flY,S(7));
+    flG.addColorStop(0,'#fffff0');flG.addColorStop(0.4,'#ffee44');flG.addColorStop(1,'#aa7700');
+    ctx.beginPath();ctx.arc(flX,flY,S(7),0,Math.PI*2);ctx.fillStyle=flG;ctx.fill();
+    ctx.restore();
+
+    // number plate
+    const plX=x+bodyX-x+S(6),plY=bodyTop+bodyH*0.12,plW=bodyW*0.26,plH=bodyH*0.60;
+    rrFill(plX,plY,plW,plH,S(5),GOLD);
+    rrFill(plX+S(2),plY+S(2),plW-S(4),plH-S(4),S(4),ORA2);
+    ctx.fillStyle=GOLD2;ctx.font=`bold ${Math.min(plW*0.65,plH*0.72)}px Fredoka One,cursive`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.shadowColor='rgba(0,0,0,0.6)';ctx.shadowBlur=S(3);
+    ctx.fillText('1',plX+plW/2,plY+plH/2);ctx.shadowBlur=0;
+
+    // wheels
+    drawGoldenWheel(x+wr,RAIL_Y-S(2),wr);
+    drawGoldenWheel(x+LW*0.60,RAIL_Y-S(2),wr);
+    drawGoldenWheel(x+LW-S(6),RAIL_Y-S(2),wr*0.62);
+
+    // connecting rod between main wheels
+    const wa=t*2.5;
+    ctx.save();ctx.lineCap='round';
+    ctx.strokeStyle='rgba(0,0,0,0.3)';ctx.lineWidth=S(8);
+    ctx.beginPath();
+    ctx.moveTo(x+wr+Math.cos(wa)*wr*0.62,RAIL_Y-S(2)+Math.sin(wa)*wr*0.62);
+    ctx.lineTo(x+LW*0.60+Math.cos(wa+Math.PI)*wr*0.62,RAIL_Y-S(2)+Math.sin(wa+Math.PI)*wr*0.62);
+    ctx.stroke();
+    ctx.strokeStyle=ORA3;ctx.lineWidth=S(6);ctx.stroke();
+    ctx.strokeStyle=GOLD2;ctx.lineWidth=S(2.5);ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSmoke(x,y){
+    for(let i=0;i<3;i++){
+      const phase=((t*0.8+i*0.9)%(Math.PI*2));
+      const prog=phase/(Math.PI*2);
+      const sy=y-prog*S(28);
+      const sr=S(5)+prog*S(10);
+      ctx.save();ctx.globalAlpha=0.55*(1-prog);
+      ctx.beginPath();ctx.arc(x+(i-1)*S(4),sy,sr,0,Math.PI*2);
+      ctx.fillStyle='rgb(200,170,140)';ctx.fill();ctx.restore();
+    }
+  }
+
+  function drawRail(RAIL_Y){
+    // rails
+    ctx.fillStyle='#5a3010';ctx.fillRect(0,RAIL_Y+S(2),W(),S(5));
+    ctx.fillStyle='#3d1e08';ctx.fillRect(0,RAIL_Y+S(6),W(),S(4));
+    // sleepers
+    ctx.fillStyle='#6b3a18';
+    for(let dx=4;dx<W();dx+=26){
+      ctx.beginPath();ctx.roundRect(dx,RAIL_Y,S(12),S(12),S(2));ctx.fill();
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W(),H());
+    const RAIL_Y=H()*0.82;
+    const LW=S(148);
+    const WW=S(104),WG=S(6);
+    const totalW=LW+(wagons.length*(WW+WG));
+    const startX=(W()-totalW)/2;
+    const locoX=startX;
+    const w1X=locoX+LW+WG;
+    const w2X=w1X+WW+WG;
+    const w3X=w2X+WW+WG;
+    const chX=locoX+LW*0.20;
+    const bodyTop=RAIL_Y-LW*0.55+LW*0.06;
+    drawSmoke(chX,bodyTop-LW*0.20);
+    drawRail(RAIL_Y);
+    drawWagonBody(w3X,wagons[2],RAIL_Y);
+    drawWagonBody(w2X,wagons[1],RAIL_Y);
+    drawWagonBody(w1X,wagons[0],RAIL_Y);
+    drawLoco(locoX,RAIL_Y);
+  }
+
+  function loop(){ t+=0.018; draw(); requestAnimationFrame(loop); }
+  loop();
+})();
+</script>
+</body>
+</html>
